@@ -1,5 +1,11 @@
 # Agent Card Scanner Core
 
+<!-- agentcollusion-official-download:start -->
+[![Download Agent Card Scanner CLI 0.5.1 from AgentCollusion](https://img.shields.io/badge/Download-Agent_Card_Scanner_CLI_0.5.1-6D28D9?style=for-the-badge)](https://agentcollusion.ai/downloads/register/agent-card-scanner-0.5.1.tgz)
+
+Related tool: this CLI is distributed separately from Scanner Core. [Download Agent Card Scanner CLI 0.5.1 on the official website](https://agentcollusion.ai/downloads/register/agent-card-scanner-0.5.1.tgz). Website downloads require registration. GitHub downloads remain available.
+<!-- agentcollusion-official-download:end -->
+
 [![test](https://github.com/agentcollusion/agent-card-scanner-core/actions/workflows/test.yml/badge.svg)](https://github.com/agentcollusion/agent-card-scanner-core/actions/workflows/test.yml)
 [日本語](README.ja.md) · [CLI contract](docs/cli.md) · [Web inspector](https://scan.agentcollusion.ai)
 
