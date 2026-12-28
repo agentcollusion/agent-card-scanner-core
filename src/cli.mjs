@@ -1,4 +1,5 @@
 #!/usr/bin/env node
+import { startUsage } from './usage.mjs';
 import { readFileSync, statSync } from 'node:fs';
 import { parseJson, isObject, InputError, decodeUtf8, MAX_JSON_BYTES, readJsonStream, validatePublicKeys } from './input.mjs';
 import { inspectCard, inspectPublished, renderInspection, TOOL_VERSION } from './inspect.mjs';
@@ -13,7 +14,7 @@ Usage:
   agent-card-scanner compare <before.json> <after.json> [--format json|text] [--fail-on changes|none]
   agent-card-scanner check <host-or-https-url> [options]
 
-Compare is always offline. Exit 1 means declarations need review (default --fail-on changes).
+Compare reads only local cards. Exit 1 means declarations need review (default --fail-on changes).
 
 Single-card options:
   -                        Read the card JSON from standard input (verify only)
@@ -28,7 +29,8 @@ Single-card options:
 
 Exit codes: 0 policy passed; 1 policy failed; 2 invalid input/usage; 3 incomplete operation.
 Unsigned is advisory by default. A valid signature is not a certificate of runtime safety.
-No telemetry. Local verify is offline unless --network is supplied.
+Local verify is offline by default. Optional CLI usage reports require
+AGENTCOLLUSION_SCANNER_USAGE=1. Set DO_NOT_TRACK=1 to disable them.
 `;
 function args(argv) {
   if (argv.length === 1 && argv[0] === '--version') return { version: true };
@@ -72,8 +74,10 @@ function fileJson(path) {
   if (statSync(path).size > MAX_JSON_BYTES) throw new InputError('INPUT_TOO_LARGE', 'File exceeds the 512 KiB input limit.');
   return parseJson(decodeUtf8(readFileSync(path)));
 }
+let finishUsage;
 try {
   const a = args(process.argv.slice(2));
+  if (!a.help && !a.version) finishUsage = startUsage();
   if (a.help) process.stdout.write(HELP);
   else if (a.version) process.stdout.write(`${TOOL_VERSION}\n`);
   else if (a.command === 'compare') {
@@ -97,4 +101,8 @@ try {
   const error = { schemaVersion: '1.0', status: 'error', error: { code: e.code || 'OPERATION_FAILED', message: e instanceof InputError || e.exitCode ? e.message : 'Operation failed. Check file paths, permissions, and network connectivity.' } };
   process.stderr.write(JSON.stringify(error) + '\n');
   process.exitCode = exitCode;
+  await finishUsage?.(false);
+  finishUsage = undefined;
 }
+// Exit 1 is a completed inspection with findings or a comparison requiring review.
+await finishUsage?.(true);

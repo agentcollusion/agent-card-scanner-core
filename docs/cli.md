@@ -1,11 +1,11 @@
 # CLI and inspection contract
 
-Core version: 0.4.0. Report schema: 1.0. Policy: `same-origin-v1.0.1-2026-09-r2`.
+Core version: 0.5.2. Report schema: 1.0. Policy: `same-origin-v1.0.1-2026-09-r2`.
 
 ## Commands
 
 ```sh
-# No network, including key discovery
+# No network by default, including key discovery
 agent-card-scanner verify agent-card.json --url https://agent.example/card.json --format text
 
 # Read a generated JSON card from stdin
@@ -69,7 +69,7 @@ The schema is in [../schemas/inspection.schema.json](../schemas/inspection.schem
 | `coverage` / `limitation` | What was checked, canonicalization profile, and explicit untested areas |
 | `discovery` | Present for a published-card check: source, attempt count and `retrievedAt` (UTC receipt time of the card response; key retrieval may finish later) |
 
-Consumers must ignore unknown additive fields. Do not derive identity from display names. Report URLs remove user information, query contents and fragments; they are not replay URLs. Reports can still contain sensitive publisher-supplied text, endpoint paths and key identifiers, so treat them as private artifacts unless reviewed. The input card and private keys are never included by default. There is no telemetry or automatic upload.
+Consumers must ignore unknown additive fields. Do not derive identity from display names. Report URLs remove user information, query contents and fragments; they are not replay URLs. Reports can still contain sensitive publisher-supplied text, endpoint paths and key identifiers, so treat them as private artifacts unless reviewed. The input card and private keys are never included by default. The CLI does not upload reports. Optional usage events are described below.
 
 `target.url` is the final card URL after redirects and sets the origin for remote key lookup. `target.sha256` identifies the complete parsed card under JCS. Together with `discovery.retrievedAt`, these describe the inspected snapshot, not an expiry or a continuing assertion about the live service. Earlier schema 1.0 reports may omit the additive retrieval time; consumers must display unknown freshness rather than inventing a timestamp. A changed digest alone is not an actionable regression; compare policy versions and findings before drawing conclusions.
 
@@ -112,3 +112,9 @@ JSON output is a separate `kind: "agent-card-comparison"` report with profile, b
 Library API: `compareCardJson(beforeText, afterText)` and `renderComparison(report)` from the package export. Text inputs retain strict duplicate-member and size checks. The private service uses this same pure module in its browser-only `/compare` page. Local comparisons are not automatically included in pilot activation counts.
 
 Profile references: [A2A v0.3.0](https://a2a-protocol.org/v0.3.0/specification/) and [A2A v1.0.1 proto](https://github.com/a2aproject/A2A/blob/v1.0.1/specification/a2a.proto). The profile is deliberately narrower than accepting every protobuf-JSON spelling.
+
+## Optional usage reports
+
+Set `AGENTCOLLUSION_SCANNER_USAGE=1` only if you consent to sending CLI usage statistics. This enables a network request even for local commands. Unset the variable or set `DO_NOT_TRACK=1` to disable reporting. Delete `.agentcollusion-scanner_cli-usage-v1` in your home directory to reset the ID. The CLI replaces the ID on the next opted-in run after 90 days.
+
+After parsing a command, the CLI posts a start event and then success or failure to `https://agentcollusion.ai/downloads/usage`. Each request contains exactly `product` (scanner_cli), `visitor` (random 128-bit ID), `consent` (v1) and `event`. A completed check with policy findings or a comparison requiring review counts as success. Input and execution errors after parsing count as failure. Delivery is best effort and does not change the exit code. The server keeps the first occurrence per event, ID and UTC day over a 90-day window for [usage and repeat-use statistics](https://agentcollusion.ai/privacy#usage).

@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.5.2 — 2026-12-28
+
+- Add optional CLI usage reports for first runs and repeat use. Reporting is disabled by default. Library calls remain unaffected.
+
 ## 0.4.0 — 2026-09-23
 
 - Accept piped card JSON with `verify -`, bounded to 512 KiB and decoded with the same strict UTF-8/JSON checks as files.

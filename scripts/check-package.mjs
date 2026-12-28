@@ -20,7 +20,7 @@ function execute(command, args, cwd = root) {
 try {
   const [archive] = JSON.parse(execute(process.execPath, [npmCli, 'pack', '--json', '--ignore-scripts', '--offline', '--pack-destination', destination]));
   const allowed = new Set([
-    ...['cli', 'inspect', 'checks', 'rule-guidance', 'normalize', 'verify', 'safe-fetch', 'input', 'jcs', 'card-payload', 'domain', 'card-comparison'].map((name) => `src/${name}.mjs`),
+    ...['cli', 'usage', 'inspect', 'checks', 'rule-guidance', 'normalize', 'verify', 'safe-fetch', 'input', 'jcs', 'card-payload', 'domain', 'card-comparison'].map((name) => `src/${name}.mjs`),
     'examples/unsigned-card.json', 'examples/compare-before.json', 'examples/compare-after.json', 'docs/cli.md', 'schemas/inspection.schema.json', 'README.md', 'README.ja.md', 'LICENSE', 'NOTICE', 'package.json',
   ]);
   assert.deepEqual(new Set(archive.files.map(({ path }) => path)), allowed, 'Package must contain exactly the reviewed core files');

@@ -1,22 +1,22 @@
 # Agent Card Scanner Core
 
 <!-- agentcollusion-official-download:start -->
-[![Download Agent Card Scanner CLI 0.5.1 from AgentCollusion](https://img.shields.io/badge/Download-Agent_Card_Scanner_CLI_0.5.1-6D28D9?style=for-the-badge)](https://agentcollusion.ai/downloads/register/agent-card-scanner-0.5.1.tgz)
+[![Download Agent Card Scanner Core 0.5.2 from AgentCollusion](https://img.shields.io/badge/Download-Agent_Card_Scanner_Core_0.5.2-6D28D9?style=for-the-badge)](https://agentcollusion.ai/downloads/register/agent-card-scanner-core-0.5.2.tgz)
 
-Related tool: this CLI is distributed separately from Scanner Core. [Download Agent Card Scanner CLI 0.5.1 on the official website](https://agentcollusion.ai/downloads/register/agent-card-scanner-0.5.1.tgz). Website downloads require registration. GitHub downloads remain available.
+Website downloads require registration. [GitHub releases](https://github.com/agentcollusion/agent-card-scanner-core/releases) remain available without website registration.
 <!-- agentcollusion-official-download:end -->
 
 [![test](https://github.com/agentcollusion/agent-card-scanner-core/actions/workflows/test.yml/badge.svg)](https://github.com/agentcollusion/agent-card-scanner-core/actions/workflows/test.yml)
 [日本語](README.ja.md) · [CLI contract](docs/cli.md) · [Web inspector](https://scan.agentcollusion.ai)
 
-Inspect an A2A Agent Card, verify its signatures, and get findings with evidence and remediation. This is the **Apache-2.0 open-source CLI and Node.js library** extracted from Agent Card Scanner. Node.js 22+, zero runtime or development dependencies, no API key, no telemetry.
+Inspect an A2A Agent Card, verify its signatures, and get findings with evidence and remediation. This is the **Apache-2.0 open-source CLI and Node.js library** extracted from Agent Card Scanner. Node.js 22+, zero runtime or development dependencies, no API key. CLI usage reporting is off by default.
 
 ## Quick start
 
 Run the fictional offline example without installing any packages:
 
 ```sh
-git clone --branch v0.5.1 https://github.com/agentcollusion/agent-card-scanner-core.git
+git clone --branch v0.5.2 https://github.com/agentcollusion/agent-card-scanner-core.git
 cd agent-card-scanner-core
 node src/cli.mjs verify examples/unsigned-card.json --url https://agent.example.com/card.json --format text
 ```
@@ -26,11 +26,17 @@ The example passes the default policy with advisory findings for an unsigned car
 Install the CLI directly from the GitHub release tag:
 
 ```sh
-npm install -g git+https://github.com/agentcollusion/agent-card-scanner-core.git#v0.5.1
+npm install -g git+https://github.com/agentcollusion/agent-card-scanner-core.git#v0.5.2
 agent-card-scanner --help
 ```
 
-This package is distributed through GitHub. There is no npm registry publication. The package name is `agent-card-scanner-core`; the executable remains `agent-card-scanner`. It uses the same executable name as the earlier site-distributed CLI, so installing both globally replaces the shared command.
+This package is distributed through GitHub and AgentCollusion. There is no npm registry publication. The package name is `agent-card-scanner-core`; the executable remains `agent-card-scanner`. It uses the same executable name as the earlier site-distributed CLI, so installing both globally replaces the shared command.
+
+## Optional CLI usage reports
+
+The CLI reports nothing by default. If you want to share usage statistics, set `AGENTCOLLUSION_SCANNER_USAGE=1` for that process. Remove the variable or set `DO_NOT_TRACK=1` to stop. Help, version output and library calls do not report usage.
+
+With consent, the CLI sends a random ID, the product name, the consent version and a start and completion status to AgentCollusion. No card data, URLs, command arguments or findings are sent in these reports. The ID rotates after 90 days. [See storage, network and reset details](docs/cli.md#optional-usage-reports).
 
 ## Basic features
 

@@ -2,12 +2,14 @@
 
 [English](README.md) · [CLI仕様](docs/cli.md) · [Web版](https://scan.agentcollusion.ai) · [AgentCollusion 日本語公式サイト](https://agentcollusion.ai/?lang=ja)
 
-A2A Agent Cardの基本検査と署名検証を行う、**Apache-2.0のOSS CLI／Node.jsライブラリ**です。Agent Card Scannerから単一カードの検査機能を切り出しました。Node.js 22以上で動作し、依存パッケージ・APIキーは不要です。テレメトリはありません。
+A2A Agent Cardの基本検査と署名検証を行う、**Apache-2.0のOSS CLI／Node.jsライブラリ**です。Agent Card Scannerから単一カードの検査機能を切り出しました。Node.js 22以上で動作し、依存パッケージ・APIキーは不要です。CLIの利用状況の送信は初期設定では無効です。
+
+利用統計の共有に同意する場合は、実行時に環境変数 `AGENTCOLLUSION_SCANNER_USAGE=1` を設定します。CLIはランダムID、製品名、同意の版、実行開始と結果をAgentCollusionに送ります。カード内容、URL、引数、検査の指摘内容は含みません。設定を解除するか `DO_NOT_TRACK=1` を設定すると送信が止まります。IDの有効期間は90日です。[保存と削除の詳細](docs/cli.md#optional-usage-reports)
 
 ## すぐ試す
 
 ```sh
-git clone --branch v0.5.0 https://github.com/agentcollusion/agent-card-scanner-core.git
+git clone --branch v0.5.2 https://github.com/agentcollusion/agent-card-scanner-core.git
 cd agent-card-scanner-core
 node src/cli.mjs verify examples/unsigned-card.json --url https://agent.example.com/card.json --format text
 ```
@@ -17,7 +19,7 @@ node src/cli.mjs verify examples/unsigned-card.json --url https://agent.example.
 GitHubのリリースタグからCLIをインストールできます。npmレジストリへの公開は行っていません。
 
 ```sh
-npm install -g git+https://github.com/agentcollusion/agent-card-scanner-core.git#v0.5.0
+npm install -g git+https://github.com/agentcollusion/agent-card-scanner-core.git#v0.5.2
 agent-card-scanner --help
 ```
 
