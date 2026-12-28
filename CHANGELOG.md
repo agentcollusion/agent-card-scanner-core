@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.5.3 — 2026-12-28
+
+- Opted-in CLI users can separately link runs to an official download with its private code. Reporting remains off by default.
+
 ## 0.5.2 — 2026-12-28
 
 - Add optional CLI usage reports for first runs and repeat use. Reporting is disabled by default. Library calls remain unaffected.

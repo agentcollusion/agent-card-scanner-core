@@ -6,10 +6,12 @@ A2A Agent Cardの基本検査と署名検証を行う、**Apache-2.0のOSS CLI�
 
 利用統計の共有に同意する場合は、実行時に環境変数 `AGENTCOLLUSION_SCANNER_USAGE=1` を設定します。CLIはランダムID、製品名、同意の版、実行開始と結果をAgentCollusionに送ります。カード内容、URL、引数、検査の指摘内容は含みません。設定を解除するか `DO_NOT_TRACK=1` を設定すると送信が止まります。IDの有効期間は90日です。[保存と削除の詳細](docs/cli.md#optional-usage-reports)
 
+公式サイトで照合に同意し、実行とダウンロードを紐づけたい場合は、対象の実行ごとに `AGENTCOLLUSION_SCANNER_USAGE=1` と `AGENTCOLLUSION_SCANNER_LINK` を設定します。後者にはダウンロード画面で発行されたコードを指定します。CLIは各報告にコード、照合同意の版、パッケージの版を追加します。コードを履歴や共有ログに残さないでください。照合を止めるには後者の設定を解除します。
+
 ## すぐ試す
 
 ```sh
-git clone --branch v0.5.2 https://github.com/agentcollusion/agent-card-scanner-core.git
+git clone --branch v0.5.3 https://github.com/agentcollusion/agent-card-scanner-core.git
 cd agent-card-scanner-core
 node src/cli.mjs verify examples/unsigned-card.json --url https://agent.example.com/card.json --format text
 ```
@@ -19,7 +21,7 @@ node src/cli.mjs verify examples/unsigned-card.json --url https://agent.example.
 GitHubのリリースタグからCLIをインストールできます。npmレジストリへの公開は行っていません。
 
 ```sh
-npm install -g git+https://github.com/agentcollusion/agent-card-scanner-core.git#v0.5.2
+npm install -g git+https://github.com/agentcollusion/agent-card-scanner-core.git#v0.5.3
 agent-card-scanner --help
 ```
 
