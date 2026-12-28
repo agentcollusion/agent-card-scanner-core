@@ -1,6 +1,6 @@
 # Agent Card Scanner Core
 
-[English](README.md) · [CLI仕様](docs/cli.md) · [Web版](https://scan.agentcollusion.ai)
+[English](README.md) · [CLI仕様](docs/cli.md) · [Web版](https://scan.agentcollusion.ai) · [AgentCollusion 日本語公式サイト](https://agentcollusion.ai/?lang=ja)
 
 A2A Agent Cardの基本検査と署名検証を行う、**Apache-2.0のOSS CLI／Node.jsライブラリ**です。Agent Card Scannerから単一カードの検査機能を切り出しました。Node.js 22以上で動作し、依存パッケージ・APIキーは不要です。テレメトリはありません。
 
