@@ -1,7 +1,7 @@
 # Agent Card Scanner Core
 
 <!-- agentcollusion-official-download:start -->
-[![Download Agent Card Scanner Core 0.5.2 from AgentCollusion](https://img.shields.io/badge/Download-Agent_Card_Scanner_Core_0.5.2-6D28D9?style=for-the-badge)](https://agentcollusion.ai/downloads/register/agent-card-scanner-core-0.5.2.tgz)
+[![Download Agent Card Scanner Core 0.5.3 from AgentCollusion](https://img.shields.io/badge/Download-Agent_Card_Scanner_Core_0.5.3-6D28D9?style=for-the-badge)](https://agentcollusion.ai/downloads/register/agent-card-scanner-core-0.5.3.tgz)
 
 Website downloads require registration. [GitHub releases](https://github.com/agentcollusion/agent-card-scanner-core/releases) remain available without website registration.
 <!-- agentcollusion-official-download:end -->
@@ -16,7 +16,7 @@ Inspect an A2A Agent Card, verify its signatures, and get findings with evidence
 Run the fictional offline example without installing any packages:
 
 ```sh
-git clone --branch v0.5.2 https://github.com/agentcollusion/agent-card-scanner-core.git
+git clone --branch v0.5.3 https://github.com/agentcollusion/agent-card-scanner-core.git
 cd agent-card-scanner-core
 node src/cli.mjs verify examples/unsigned-card.json --url https://agent.example.com/card.json --format text
 ```
@@ -26,7 +26,7 @@ The example passes the default policy with advisory findings for an unsigned car
 Install the CLI directly from the GitHub release tag:
 
 ```sh
-npm install -g git+https://github.com/agentcollusion/agent-card-scanner-core.git#v0.5.2
+npm install -g git+https://github.com/agentcollusion/agent-card-scanner-core.git#v0.5.3
 agent-card-scanner --help
 ```
 
@@ -37,6 +37,19 @@ This package is distributed through GitHub and AgentCollusion. There is no npm r
 The CLI reports nothing by default. If you want to share usage statistics, set `AGENTCOLLUSION_SCANNER_USAGE=1` for that process. Remove the variable or set `DO_NOT_TRACK=1` to stop. Help, version output and library calls do not report usage.
 
 With consent, the CLI sends a random ID, the product name, the consent version and a start and completion status to AgentCollusion. No card data, URLs, command arguments or findings are sent in these reports. The ID rotates after 90 days. [See storage, network and reset details](docs/cli.md#optional-usage-reports).
+
+### Optional download linking
+
+If you opted in on the official download page and want to link these runs
+to that download, set `AGENTCOLLUSION_SCANNER_LINK` to your private 32-character
+lowercase hexadecimal code alongside `AGENTCOLLUSION_SCANNER_USAGE=1` for the
+CLI process. Both settings are required on every run you want to link.
+The CLI adds the code (`link`), consent version (`linkConsent` = `v1`) and
+package version (`linkVersion`) to start and outcome reports so AgentCollusion
+can measure first runs and repeat use after download. The CLI does not save
+or print your code. Keep it out of shell history, shared logs and repositories.
+Unset `AGENTCOLLUSION_SCANNER_LINK` to stop sending the code, or set `DO_NOT_TRACK=1`
+to turn off all reports.
 
 ## Basic features
 

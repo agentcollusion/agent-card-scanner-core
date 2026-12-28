@@ -1,6 +1,6 @@
 # CLI and inspection contract
 
-Core version: 0.5.2. Report schema: 1.0. Policy: `same-origin-v1.0.1-2026-09-r2`.
+Core version: 0.5.3. Report schema: 1.0. Policy: `same-origin-v1.0.1-2026-09-r2`.
 
 ## Commands
 
@@ -117,4 +117,17 @@ Profile references: [A2A v0.3.0](https://a2a-protocol.org/v0.3.0/specification/)
 
 Set `AGENTCOLLUSION_SCANNER_USAGE=1` only if you consent to sending CLI usage statistics. This enables a network request even for local commands. Unset the variable or set `DO_NOT_TRACK=1` to disable reporting. Delete `.agentcollusion-scanner_cli-usage-v1` in your home directory to reset the ID. The CLI replaces the ID on the next opted-in run after 90 days.
 
-After parsing a command, the CLI posts a start event and then success or failure to `https://agentcollusion.ai/downloads/usage`. Each request contains exactly `product` (scanner_cli), `visitor` (random 128-bit ID), `consent` (v1) and `event`. A completed check with policy findings or a comparison requiring review counts as success. Input and execution errors after parsing count as failure. Delivery is best effort and does not change the exit code. The server keeps the first occurrence per event, ID and UTC day over a 90-day window for [usage and repeat-use statistics](https://agentcollusion.ai/privacy#usage).
+After parsing a command, the CLI posts a start event and then success or failure to `https://agentcollusion.ai/downloads/usage`. Without a download code, each request contains exactly `product` (scanner_cli), `visitor` (random 128-bit ID), `consent` (v1) and `event`. A completed check with policy findings or a comparison requiring review counts as success. Input and execution errors after parsing count as failure. Delivery is best effort and does not change the exit code. The server keeps the first occurrence per event, ID and UTC day over a 90-day window for [usage and repeat-use statistics](https://agentcollusion.ai/privacy#usage).
+
+### Optional download linking
+
+If you opted in on the official download page and want to link these runs
+to that download, set `AGENTCOLLUSION_SCANNER_LINK` to your private 32-character
+lowercase hexadecimal code alongside `AGENTCOLLUSION_SCANNER_USAGE=1` for the
+CLI process. Both settings are required on every run you want to link.
+The CLI adds the code (`link`), consent version (`linkConsent` = `v1`) and
+package version (`linkVersion`) to start and outcome reports so AgentCollusion
+can measure first runs and repeat use after download. The CLI does not save
+or print your code. Keep it out of shell history, shared logs and repositories.
+Unset `AGENTCOLLUSION_SCANNER_LINK` to stop sending the code, or set `DO_NOT_TRACK=1`
+to turn off all reports.
